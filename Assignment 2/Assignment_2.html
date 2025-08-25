@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifespan Predictor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #004080;
+      --accent-blue: #0073e6;
+      --light-blue: #e6f0fa;
+      --card-bg: #ffffff;
+      --text-color: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(grey, #8e8f8f, #867878);
+      color: var(--text-color);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary-black);
+      margin-bottom: 15px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--accent-black);
+    }
+
+    .form-container {
+      background: lightgrey;
+      border-radius: 12px;
+      padding: 40px;
+      margin: 40px auto;
+      max-width: 900px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: black;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-blue);
+      outline: none;
+    }
+
+    button {
+      grid-column: span 2;
+      padding: 15px;
+      background: black;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: darkgray;
+    }
+
+    .result-container {
+      display: none;
+      text-align: center;
+      padding: 50px 30px;
+    }
+
+    .welcome-message {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: var(--primary-blue);
+    }
+
+    .user-info {
+      background: lightgray;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 800px;
+      text-align: left;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .user-info h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      color: var(--accent-blue);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .info-item {
+      font-size: 1rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+    }
+
+    .info-item strong {
+      color: var(--primary-blue);
+    }
+
+    .years-display {
+      font-size: 1.8rem;
+      margin: 30px 0;
+      color: var(--primary-blue);
+      background: var(--light-blue);
+      padding: 20px 30px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .visualization {
+      position: relative;
+      height: 250px;
+      margin: 40px auto;
+      max-width: 900px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .boy-container {
+      width: 100px;
+      height: 150px;
+      position: relative;
+      transition: all 2s ease-in-out;
+      left: 10%;
+    }
+
+    .boy-image {
+      width: 100%;
+      height: 100%;
+      background: url('f.jpg') center/contain no-repeat;
+    }
+
+    .graveyard-container {
+      width: 200px;
+      height: 150px;
+    }
+
+    .graveyard-image {
+      width: 100%;
+      height: 100%;
+      background: url('f1.jpg') center/contain no-repeat;
+      opacity: 0.7;
+    }
+
+    .try-again-btn {
+      padding: 12px 30px;
+      background: black;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .try-again-btn:hover {
+      background: var(--accent-blue);
+    }
+
+    @media (max-width: 800px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .visualization {
+        height: 200px;
+      }
+      .boy-container {
+        width: 80px;
+        height: 120px;
+      }
+      .graveyard-container {
+        width: 150px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+   
+    <div id="form-page">
+      <header>
+        <h1>👻Lifespan Predictor👻</h1>
+        <p class="tagline">Estimate your expected years of life (for fun)</p>
+      </header>
+
+      <div class="form-container">
+        <h2 class="form-title">Enter Your Information</h2>
+        <form id="life-form" class="form-grid">
+          <div class="form-group">
+            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="name" required placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="age"><i class="fas fa-hourglass-half"></i> Age</label>
+            <input type="number" id="age" required min="1" max="120" placeholder="Enter your age">
+          </div>
+
+          <div class="form-group">
+            <label for="dob"><i class="fas fa-calendar"></i> Date of Birth</label>
+            <input type="date" id="dob" required>
+          </div>
+
+          <div class="form-group">
+            <label for="sex"><i class="fas fa-venus-mars"></i> Sex</label>
+            <select id="sex" required>
+              <option value="">Choose...</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="smoke"><i class="fas fa-smoking"></i> Do you smoke?</label>
+            <select id="smoke" required>
+              <option value="">Choose...</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="sometimes">Sometimes</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bmi"><i class="fas fa-weight"></i> BMI</label>
+            <select id="bmi" required>
+              <option value="">Choose...</option>
+              <option value="under">Under 25</option>
+              <option value="over">Over 25</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="alcohol"><i class="fas fa-wine-glass"></i> Alcohol Consumption</label>
+            <select id="alcohol" required>
+              <option value="">Choose...</option>
+              <option value="none">None</option>
+              <option value="light">Light</option>
+              <option value="moderate">Moderate</option>
+              <option value="heavy">Heavy</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fitness"><i class="fas fa-running"></i> Level of Fitness</label>
+            <select id="fitness" required>
+              <option value="">Choose...</option>
+              <option value="sedentary">Sedentary</option>
+              <option value="light">Light</option>
+              <option value="moderate">Moderate</option>
+              <option value="active">Active</option>
+              <option value="athlete">Athlete</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="diet"><i class="fas fa-utensils"></i> Diet Rating</label>
+            <select id="diet" required>
+              <option value="">Choose...</option>
+              <option value="poor">Poor</option>
+              <option value="average">Average</option>
+              <option value="good">Good</option>
+              <option value="excellent">Excellent</option>
+            </select>
+          </div>
+          <div class="form-group">
+          <label for="sleep">Average Sleep Hours (per day):</label>
+          <input type="number" id="sleep" name="sleep" min="1" max="24" placeholder="e.g. 7">
+        </div>
+        <div class="form-group">
+          <label for="food">Favourite Food:</label>
+          <select id="food" name="food">
+            <option value="">-- Select your favourite food --</option>
+            <option value="vegetables">Greeny Vegetables</option>
+            <option value="junk">Junk Food</option>
+            <option value="rice">Rice</option>
+            <option value="wheat">Wheat</option>
+            <option value="millets">Millets</option>
+            <option value="sprouts">Sprouts</option>
+          </select>
+        </div>
+
+          <button type="submit"><i class="fas fa-hourglass"></i> Predict</button>
+        </form>
+      </div>
+    </div>
+
+    
+    <div id="result-page" class="result-container">
+      <header>
+        <h1>👻Prediction Result👻</h1>
+      </header>
+
+      <h2 class="welcome-message">Hello, <span id="user-name">Name</span></h2>
+
+      <div class="user-info">
+        <h3>Your Information</h3>
+        <div class="info-grid" id="user-info-grid"></div>
+      </div>
+
+      <div class="years-display">
+        <i class="fas fa-hourglass-end"></i> Estimated years remaining: <span id="years-left">XX</span>
+      </div>
+
+      <div class="visualization">
+        <div class="boy-container" id="boy-container">
+          <div class="boy-image"></div>
+        </div>
+        <div class="graveyard-container">
+          <div class="graveyard-image"></div>
+        </div>
+      </div>
+
+      <button class="try-again-btn" onclick="window.location.reload()"><i class="fas fa-redo"></i> Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('life-form');
+      const formPage = document.getElementById('form-page');
+      const resultPage = document.getElementById('result-page');
+      const userName = document.getElementById('user-name');
+      const userInfoGrid = document.getElementById('user-info-grid');
+      const yearsLeftElement = document.getElementById('years-left');
+      const boyContainer = document.getElementById('boy-container');
+  
+      function calculateYears(data) {
+        let years = 85 - data.age;
+  
+        
+        if (data.smoke === 'yes') years -= 10;
+        if (data.smoke === 'sometimes') years -= 5;
+        if (data.bmi === 'over') years -= 5;
+        if (data.alcohol === 'moderate') years -= 2;
+        if (data.alcohol === 'heavy') years -= 7;
+        if (data.fitness === 'sedentary') years -= 5;
+        if (data.fitness === 'active') years += 3;
+        if (data.fitness === 'athlete') years += 5;
+        if (data.diet === 'poor') years -= 4;
+        if (data.diet === 'good') years += 3;
+        if (data.diet === 'excellent') years += 5;
+        if (data.sex === 'female') years += 3;
+  
+        if (data.sleep < 5) years -= 7; 
+        else if (data.sleep < 7) years -= 2; 
+        else if (data.sleep >= 7 && data.sleep <= 9) years += 3; 
+        else if (data.sleep > 9) years -= 2;
+  
+        switch(data.food) {
+          case "vegetables": years += 5; break;
+          case "sprouts": years += 4; break;
+          case "millets": years += 3; break;
+          case "wheat": years += 1; break;
+          case "rice": years -= 1; break;
+          case "junk": years -= 5; break;
+        }
+  
+        return Math.max(1, Math.min(years, 100));
+      }
+  
+      function positionBoy(years) {
+        const percentage = 1 - (years / 100);
+        const visualization = document.querySelector('.visualization');
+        const visualizationWidth = visualization.offsetWidth - boyContainer.offsetWidth - 200;
+        const boyPosition = 30 + (percentage * visualizationWidth);
+        boyContainer.style.left = `${boyPosition}px`;
+      }
+  
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = {
+          name: document.getElementById('name').value,
+          age: parseInt(document.getElementById('age').value),
+          dob: document.getElementById('dob').value,
+          sex: document.getElementById('sex').value,
+          smoke: document.getElementById('smoke').value,
+          bmi: document.getElementById('bmi').value,
+          alcohol: document.getElementById('alcohol').value,
+          fitness: document.getElementById('fitness').value,
+          diet: document.getElementById('diet').value,
+          sleep: parseInt(document.getElementById('sleep').value), 
+          food: document.getElementById('food').value             
+        };
+  
+        const yearsLeft = calculateYears(formData);
+        userName.textContent = formData.name;
+        userInfoGrid.innerHTML = `
+          <div class="info-item"><strong>Age:</strong> ${formData.age}</div>
+          <div class="info-item"><strong>Date of Birth:</strong> ${formData.dob}</div>
+          <div class="info-item"><strong>Sex:</strong> ${formData.sex}</div>
+          <div class="info-item"><strong>Smoker:</strong> ${formData.smoke}</div>
+          <div class="info-item"><strong>BMI:</strong> ${formData.bmi === 'under' ? 'Under 25' : 'Over 25'}</div>
+          <div class="info-item"><strong>Alcohol:</strong> ${formData.alcohol}</div>
+          <div class="info-item"><strong>Fitness:</strong> ${formData.fitness}</div>
+          <div class="info-item"><strong>Diet:</strong> ${formData.diet}</div>
+          <div class="info-item"><strong>Sleep Hours:</strong> ${formData.sleep} hrs/day</div> <!-- ✅ show sleep -->
+          <div class="info-item"><strong>Favourite Food:</strong> ${formData.food}</div>       <!-- ✅ show food -->
+        `;
+  
+        yearsLeftElement.textContent = yearsLeft;
+        setTimeout(() => { positionBoy(yearsLeft); }, 200);
+        formPage.style.display = 'none';
+        resultPage.style.display = 'block';
+      });
+    });
+  </script>
+  
+</body>
+</html>
